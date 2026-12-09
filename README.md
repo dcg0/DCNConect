@@ -1,98 +1,33 @@
 # DCNConect
-herramientas  conexión con CNC para enviar codigo se necesita adaptador cable serial
-![DCNConect](dcnconect-logo.png)
 
+Herramienta multiplataforma para enviar programas CNC a máquinas Fadal mediante RS-232.
 
-![DCNConect](dcnconect-logo.png)
+![Logo DCNConect](dcnconect-logo.png)
 
-# DCNConect
+## Página oficial
 
-> Herramienta de comunicación por puerto serial para máquinas CNC Fadal
+Abre la documentación y descarga el instalador desde [DCNConect](https://dcg0.github.io/DCNConect/).
 
----
+## Funciones
 
-## Descripción
+- Detección automática y selección manual de puertos.
+- Windows: puertos `COM`.
+- Linux y Raspberry Pi: dispositivos `/dev/ttyUSBx` y `/dev/ttyACMx`.
+- Velocidades de 9600, 19200 y 38400 baudios.
+- Comunicación 7E1 con XON/XOFF.
+- Modo prueba sin transmisión real.
+- Vista previa, 30 carpetas e historial de envíos.
 
-DCNConect es una aplicación diseñada para enviar programas CNC a través de conexión serial RS-232 a máquinas Fadal VMC-4020 y modelos compatibles.
+## Descarga
 
-## Características
+El paquete [DCNConect.zip](DCNConect.zip) incluye la aplicación, instaladores para Windows y Linux y la guía paso a paso.
 
-- Detección automática de puertos seriales
-- Selección manual de puerto (COM en Windows, /dev/ttyUSBx en Linux)
-- Múltiples velocidades de comunicación: 9600, 19200, 38400 bps
-- Configuración automática: 7 bits, paridad par, 1 bit de parada, XON/XOFF
-- Modo de prueba para verificar la interfaz sin conexión real
-- Compatible con Windows, Linux y Raspberry Pi
+## Configuración
 
-## Instalación
+La versión actual usa conexión serial RS-232. La conexión de red TCP/IP todavía no está implementada.
 
-1. Descarga la última versión desde la página de [Lanzamientos](../../releases)
-2. Conecta tu adaptador USB-RS232 al equipo
-3. Abre DCNConect y configura los parámetros de comunicación
+Se necesita un adaptador USB-RS232, un cable apropiado para la máquina Fadal y, en Linux, permiso para el grupo `dialout`.
 
-## Uso
+## Licencia y contacto
 
-1. Selecciona el puerto de comunicación
-2. Configura la velocidad en baudios igual a la de tu máquina
-3. Conecta y espera el mensaje **CNC CONECTADO**
-4. Selecciona tu programa y pulsa **ENVIAR DATOS**
-
-## Requisitos
-
-- Adaptador USB a RS-232
-- Cable serial nulo módem (apropiado para Fadal)
-- En Linux: usuario en el grupo `dialout`
-
-## Documentación
-
-Guía completa de conexión: [dcnconect.html](https://dcg0.github.io/El-laboratorio/dcnconect.html)
-
----
-
-**DC Laboratory** — Código abierto · Innovación constante
-
-# DCNConect
-
-> Herramienta de comunicación por puerto serial para máquinas CNC Fadal
-
----
-
-## Descripción
-
-DCNConect es una aplicación diseñada para enviar programas CNC a través de conexión serial RS-232 a máquinas Fadal VMC-4020 y modelos compatibles.
-
-## Características
-
-- Detección automática de puertos seriales
-- Selección manual de puerto (COM en Windows, /dev/ttyUSBx en Linux)
-- Múltiples velocidades de comunicación: 9600, 19200, 38400 bps
-- Configuración automática: 7 bits, paridad par, 1 bit de parada, XON/XOFF
-- Modo de prueba para verificar la interfaz sin conexión real
-- Compatible con Windows, Linux y Raspberry Pi
-
-## Instalación
-
-1. Descarga la última versión desde la página de [Lanzamientos](../../releases)
-2. Conecta tu adaptador USB-RS232 al equipo
-3. Abre DCNConect y configura los parámetros de comunicación
-
-## Uso
-
-1. Selecciona el puerto de comunicación
-2. Configura la velocidad en baudios igual a la de tu máquina
-3. Conecta y espera el mensaje **CNC CONECTADO**
-4. Selecciona tu programa y pulsa **ENVIAR DATOS**
-
-## Requisitos
-
-- Adaptador USB a RS-232
-- Cable serial nulo módem (apropiado para Fadal)
-- En Linux: usuario en el grupo `dialout`
-
-## Documentación
-
-Guía completa de conexión: [dcnconect.html](https://dcg0.github.io/El-laboratorio/dcnconect.html)
-
----
-
-**DC Laboratory** — Código abierto · Innovación constante
+Proyecto de DC Laboratory. Consulta la [página de instalación](dcnconect.html) para los pasos completos.
