@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCNConect — Guía de Conexión | DC Laboratory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :root {
+            --dc-dark: #0f111a;
+            --dc-blue: #2563eb;
+            --dc-blue-dark: #1e40af;
+            --dc-accent: #38bdf8;
+            --dc-gray: #1f2937;
+            --dc-light-gray: #9ca3af;
+            --dc-text: #e5e7eb;
+            --dc-red: #ef4444;
+        }
+
+        body {
+            background: var(--dc-dark);
+            min-height: 100vh;
+            color: var(--dc-text);
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 60%);
+            z-index: -1;
+        }
+
+        .machine-bg {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('fadal-machine.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.06;
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(31, 41, 55, 0.7);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(37, 99, 235, 0.08);
+        }
+
+        .nav-back {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-link {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-link:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            max-width: 320px;
+            height: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--dc-accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #7dd3fc;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--dc-accent);
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--dc-accent);
+            margin: 30px 0 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--dc-text);
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .step {
+            background: rgba(37, 99, 235, 0.08);
+            border-left: 3px solid var(--dc-blue);
+            padding: 18px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 16px;
+        }
+
+        .step strong {
+            color: var(--dc-accent);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #90caf9;
+            font-size: 0.95em;
+        }
+
+        .note {
+            background: rgba(251, 191, 36, 0.08);
+            border-left: 3px solid #f59e0b;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 25px;
+        }
+
+        .note strong {
+            color: #fcd34d;
+        }
+
+        .warning {
+            background: rgba(239, 68, 68, 0.08);
+            border-left: 3px solid var(--dc-red);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .warning strong {
+            color: #fca5a5;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(37, 99, 235, 0.15);
+            color: var(--dc-light-gray);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--dc-accent);
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .logo {
+                max-width: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="machine-bg"></div>
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <div class="nav-back">
+            <a href="dcnconect.html" class="logo-link" title="DCNConect — Ir al inicio">
+                <img src="dcnconect-logo.png" alt="DCNConect" class="logo">
+            </a>
+            <br>
+            <a href="https://dcg0.github.io/El-laboratorio/" class="back-link">Volver a DC Laboratory</a>
+        </div>
+
+        <h1>Guía de Conexión — DCNConect</h1>
+
+        <p style="text-align: center; font-size: 1.05rem; color: #90caf9; margin-bottom: 35px;">
+            Conexión por puerto serial RS-232 para máquinas CNC Fadal VMC-4020 y compatibles
+        </p>
+
+        <h2>Información General</h2>
+        <p>En su versión actual, DCNConect funciona mediante conexión serial RS-232, utilizando un adaptador USB a RS-232. La conexión por red TCP/IP aún no está implementada.</p>
+
+        <h2>Pasos para establecer la conexión</h2>
+
+        <div class="step">
+            <strong>Paso 1 — Conectar el hardware</strong>
+            <p>Conecta el adaptador USB-RS232 a tu computadora y el cable serial al puerto de comunicación de la máquina CNC Fadal.</p>
+        </div>
+
+        <div class="step">
+            <strong>Paso 2 — Abrir DCNConect</strong>
+            <p>Inicia la aplicación DCNConect en tu equipo.</p>
+        </div>
+
+        <div class="step">
+            <strong>Paso 3 — Seleccionar el puerto de comunicación</strong>
+            <ul>
+                <li><strong>Auto:</strong> Detecta automáticamente el puerto disponible</li>
+                <li><strong>Windows:</strong> COM3, COM4, COM5, etc.</li>
+                <li><strong>Linux / Raspberry Pi:</strong> <code>/dev/ttyUSB0</code> o <code>/dev/ttyACM0</code></li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <strong>Paso 4 — Configurar velocidad (Baud Rate)</strong>
+            <p>Selecciona la misma velocidad configurada en tu control Fadal:</p>
+            <ul>
+                <li>9600 bps</li>
+                <li>19200 bps</li>
+                <li>38400 bps</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <strong>Paso 5 — Parámetros de comunicación</strong>
+            <p>DCNConect utiliza automáticamente la configuración estándar de comunicación con controladores Fadal:</p>
+            <ul>
+                <li>7 bits de datos</li>
+                <li>Paridad par</li>
+                <li>1 bit de parada</li>
+                <li>Control de flujo XON/XOFF</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <strong>Paso 6 — Conectar y transmitir</strong>
+            <p>Espera a que aparezca el estado <strong>CNC CONECTADO</strong>. Selecciona el programa a enviar y presiona <strong>ENVIAR DATOS</strong>.</p>
+        </div>
+
+        <h2>Modo de Prueba</h2>
+        <p>Activa el <strong>Modo Prueba</strong> para verificar la interfaz sin transmitir información real a la máquina. En este modo aparecerá: CNC CONECTADO (PRUEBA).</p>
+
+        <div class="note">
+            <strong>Notas importantes:</strong><br><br>
+            <strong>En Linux / Raspberry Pi:</strong> Si el puerto no aparece, asegúrate de que tu usuario pertenezca al grupo <code>dialout</code>. Ejecuta el instalador, cierra sesión y vuelve a ingresar para aplicar los permisos.<br><br>
+            <strong>En Windows:</strong> Si no aparece ningún puerto COM, instala el controlador correspondiente a tu chip adaptador USB-RS232 (FTDI, CH340, etc.).<br><br>
+            <strong>Conexión por red:</strong> La funcionalidad TCP/IP está en desarrollo y no disponible en esta versión.
+        </div>
+
+        <div class="warning">
+            <strong>Precauciones:</strong> Verifica siempre que la velocidad y los parámetros coincidan con la configuración de tu máquina antes de conectar. Una configuración incorrecta puede causar que la transmisión falle o se corrompan los datos.
+        </div>
+
+        <footer>
+            <p><strong>DCNConect</strong> — Herramienta de comunicación para máquinas CNC Fadal<br>
+            <a href="https://dcg0.github.io/El-laboratorio/">DC Laboratory</a> © 2026 · Código abierto · Innovación constante</p>
+        </footer>
+    </div>
+</body>
+</html>
