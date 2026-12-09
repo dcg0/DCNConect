@@ -31,3 +31,4 @@ Se necesita un adaptador USB-RS232, un cable apropiado para la máquina Fadal y,
 ## Licencia y contacto
 
 Proyecto de DC Laboratory. Consulta la [página de instalación](dcnconect.html) para los pasos completos.
+🔗https://dcg0.github.io/DCNConect/
