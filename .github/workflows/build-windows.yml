@@ -1,0 +1,55 @@
+name: Compilar DCNConect para Windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'dcnconect.py'
+      - 'iconapp.png'
+      - 'iconapp.ico'
+      - 'requirements.txt'
+      - '.github/workflows/build-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Compilar EXE independiente
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed `
+            --name DCNConect `
+            --icon iconapp.ico `
+            --add-data "iconapp.png;." `
+            dcnconect.py
+
+      - name: Comprobar archivos generados
+        shell: pwsh
+        run: |
+          if (-not (Test-Path dist/DCNConect.exe)) { throw 'No se generó dist/DCNConect.exe' }
+          Get-Item dist/DCNConect.exe | Select-Object Name,Length
+
+      - name: Publicar EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: DCNConect-Windows
+          path: dist/DCNConect.exe
+          if-no-files-found: error
+          retention-days: 30

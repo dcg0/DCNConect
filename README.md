@@ -22,6 +22,8 @@ Abre la documentación y descarga el instalador desde [DCNConect](https://dcg0.g
 
 El paquete [DCNConect.zip](DCNConect.zip) incluye la aplicación, instaladores para Windows y Linux y la guía paso a paso.
 
+La compilación Windows se genera automáticamente como **EXE para Windows** desde GitHub Actions.
+
 ## Configuración
 
 La versión actual usa conexión serial RS-232. La conexión de red TCP/IP todavía no está implementada.
